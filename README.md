@@ -12,6 +12,7 @@ title, optional summary and content, tags, and a `done` state for checking items
 ## What the app does
 
 ### Authentication
+
 - **Register** a new account (`fullname`, `email`, `password`). Role is always
   forced to `customer`.
 - **Log in** with email and password.
@@ -21,6 +22,7 @@ title, optional summary and content, tags, and a `done` state for checking items
 - Every protected request sends `Authorization: Bearer <token>`.
 
 ### Notes
+
 - **Create** a note with a title (required) plus optional summary, content, and tags.
   The `slug` and `owner` are generated server-side.
 - **List** the current user's notes, newest first, in a scrollable list with
@@ -33,6 +35,7 @@ title, optional summary and content, tags, and a `done` state for checking items
 - `Get note by ID` / `by slug` is available in the API for fetching full content.
 
 ### Admin (role-gated, server-enforced)
+
 - List all users.
 - Delete any user.
 - List all notes from every user (with full content and populated owner info).
@@ -45,11 +48,11 @@ title, optional summary and content, tags, and a `done` state for checking items
 
 ## Tech stack
 
-| Layer | Stack |
-|---|---|
+| Layer    | Stack                                                                                    |
+| -------- | ---------------------------------------------------------------------------------------- |
 | Frontend | Expo 58, React Native 0.88, Expo Router, React 19, NativeWind 5 (Tailwind), AsyncStorage |
-| Backend | Node.js, Express, MongoDB (Mongoose), JWT (`jsonwebtoken`), bcrypt |
-| API base | `http://<host>:<PORT>/api/v1` |
+| Backend  | Node.js, Express, MongoDB (Mongoose), JWT (`jsonwebtoken`), bcrypt                       |
+| API base | `http://<host>:<PORT>/api/v1`                                                            |
 
 ---
 
@@ -61,26 +64,26 @@ and errors follow `{ "success": false, "message": "..." }`.
 
 ### Users — `/api/v1/users`
 
-| Method | Path | Access | Purpose |
-|---|---|---|---|
-| POST | `/users/register` | Public | Create account, returns JWT |
-| POST | `/users/login` | Public | Log in, returns JWT |
-| GET | `/users/:id` | Auth | Fetch a user (no password) |
-| PATCH | `/users/:id` | Auth (self/admin) | Update `fullname` only |
-| GET | `/users` | Admin | List all users |
-| DELETE | `/users/:id` | Admin | Delete a user |
+| Method | Path              | Access            | Purpose                     |
+| ------ | ----------------- | ----------------- | --------------------------- |
+| POST   | `/users/register` | Public            | Create account, returns JWT |
+| POST   | `/users/login`    | Public            | Log in, returns JWT         |
+| GET    | `/users/:id`      | Auth              | Fetch a user (no password)  |
+| PATCH  | `/users/:id`      | Auth (self/admin) | Update `fullname` only      |
+| GET    | `/users`          | Admin             | List all users              |
+| DELETE | `/users/:id`      | Admin             | Delete a user               |
 
 ### Notes — `/api/v1/notes` (all require auth)
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/notes` | Create a note |
-| GET | `/notes` | List my notes (newest first, no `content`) |
-| GET | `/notes/slug/:slug` | Get one full note by slug |
-| GET | `/notes/:id` | Get one full note by ID |
-| PUT | `/notes/:id` | Update a note (owner/admin) |
-| DELETE | `/notes/:id` | Delete a note (owner/admin) |
-| GET | `/notes/admin/all` | List every user's notes (admin) |
+| Method | Path                | Purpose                                    |
+| ------ | ------------------- | ------------------------------------------ |
+| POST   | `/notes`            | Create a note                              |
+| GET    | `/notes`            | List my notes (newest first, no `content`) |
+| GET    | `/notes/slug/:slug` | Get one full note by slug                  |
+| GET    | `/notes/:id`        | Get one full note by ID                    |
+| PUT    | `/notes/:id`        | Update a note (owner/admin)                |
+| DELETE | `/notes/:id`        | Delete a note (owner/admin)                |
+| GET    | `/notes/admin/all`  | List every user's notes (admin)            |
 
 ### Data models
 
@@ -123,6 +126,7 @@ Notes-App/
 ## Getting started
 
 ### Backend
+
 ```bash
 cd Backend
 npm install
@@ -130,10 +134,11 @@ npm start        # listens on PORT (default 3000), needs MongoDB
 ```
 
 ### Frontend
+
 ```bash
 cd Frontend
 npm install
-npm start        # expo start
+npx expo start -c         # expo start
 ```
 
 Set the API base URL in `Frontend/src/api/notes.js` to your machine's LAN IPv4
