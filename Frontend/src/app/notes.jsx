@@ -87,7 +87,7 @@ export default function NotesScreen() {
   };
 
   const confirmDelete = (note) => {
-    Alert.alert('Delete note?', note.title, [
+    Alert.alert('Delete note ?', note.title, [
       { text: 'CANCEL', style: 'cancel' },
       { text: 'DELETE', style: 'destructive', onPress: () => handleDelete(note) },
     ]);
@@ -117,7 +117,7 @@ export default function NotesScreen() {
   }
 
   return (
-    <View className="flex-1 bg-gray-50">
+    <View className="flex-1 space-y-1 bg-gray-50">
       <Header count={notes.length} onLogout={handleLogout} />
       {error ? <ErrorBanner message={error} onRetry={loadNotes} /> : null}
       <NoteInput

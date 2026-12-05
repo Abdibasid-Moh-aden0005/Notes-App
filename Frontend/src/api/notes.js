@@ -2,7 +2,7 @@
 // Line 1: YOUR PC's IPv4 — never localhost (on the phone, localhost is the phone).
 import { getToken } from './session';
 
-export const API_URL = 'http://172.20.10.2:3000/api/v1';
+export const API_URL = 'http://192.168.100.14:3000/api/v1';
 
 // authFetch = fetch + the token. The guard on the server checks it.
 export async function authFetch(url, options = {}) {

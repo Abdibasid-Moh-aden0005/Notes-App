@@ -16,11 +16,12 @@ export default function NoteInput({
   saving,
 }) {
   return (
-    <View className="px-6 py-3">
+    <View className="my-0.5 px-6 py-3">
       <View className="flex-row">
         <TextInput
-          className="flex-1 rounded-xl bg-white px-4 py-3 text-base"
+          className="flex-1 rounded-xl border-1 border-gray-400/100 bg-white px-4 py-3 text-base focus:border-green-600 focus:ring-1 focus:ring-green-600"
           placeholder="Write a new note..."
+          placeholderTextColor="#9ca3af"
           value={value}
           onChangeText={onChangeText}
           editable={!saving}
@@ -34,15 +35,17 @@ export default function NoteInput({
       </View>
 
       <TextInput
-        className="mt-2 rounded-xl bg-white px-4 py-3 text-base"
+        className="mt-2 rounded-xl border-1 border-gray-400/100 bg-white px-4 py-3 text-base focus:border-green-600 focus:ring-1 focus:ring-green-600"
         placeholder="Summary (optional)"
+        placeholderTextColor="#9ca3af"
         value={summary}
         onChangeText={onChangeSummary}
         editable={!saving}
       />
       <TextInput
-        className="mt-2 rounded-xl bg-white px-4 py-3 text-base"
+        className="mt-2 rounded-xl border-1 border-gray-400/100 bg-white px-4 py-3 text-base focus:border-green-600 focus:ring-1 focus:ring-green-600"
         placeholder="Content (optional)"
+        placeholderTextColor="#9ca3af"
         value={content}
         onChangeText={onChangeContent}
         editable={!saving}

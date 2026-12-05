@@ -1,8 +1,8 @@
 // Where the token lives: memory while the app is open + AsyncStorage
 // so the user stays logged in after closing the app (auto-login).
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const TOKEN_KEY = "@notes_app_token";
+const TOKEN_KEY = '@notes_app_token';
 
 let token = null;
 
